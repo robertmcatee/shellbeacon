@@ -744,19 +744,24 @@ PAGE = """<!DOCTYPE html>
 <script>document.documentElement.classList.add('js');</script>
 <title>{call} — {place} · {grid}</title>
 <style>
+/* Design layer — estate Workshop kit. The tokens and base elements
+   in this block are stamped from
+   https://robertmcatee.net/assets/estate/solarized.css (2027-01-01):
+   edit the kit and re-stamp; do not edit them here. The core stays
+   byte-identical (after template brace escaping) in
+   shellbeacon-page.py and shellbeacon-control.py; the rules after the
+   surface-extras marker belong to this page alone. */
 :root, html[data-theme="dark"] {{
   --base03:#002b36; --base02:#073642; --base01:#586e75; --base00:#657b83;
-  --base0:#839496; --base1:#93a1a1; --accent:#268bd2; --accent2:#2aa198;
+  --base0:#839496; --base1:#93a1a1; --base2:#eee8d5; --base3:#fdf6e3;
+  --accent:#268bd2; --accent2:#2aa198; --yellow:#b58900;
   --hot:#cb4b16; --good:#859900; --bad:#dc322f;
   --bg:var(--base03); --panel:var(--base02); --ink:var(--base0);
-  --head:var(--base1); --line:var(--base01);
+  --head:var(--base1); --line:var(--base01); --muted:var(--base01);
 }}
 html[data-theme="light"] {{
-  --base3:#fdf6e3; --base2:#eee8d5; --base1:#93a1a1; --base01:#586e75;
-  --base00:#657b83; --base0:#839496;
-  --accent:#268bd2; --accent2:#2aa198; --hot:#cb4b16; --good:#859900; --bad:#dc322f;
   --bg:var(--base3); --panel:var(--base2); --ink:var(--base00);
-  --head:var(--base01); --line:var(--base1);
+  --head:var(--base01); --line:var(--base1); --muted:var(--base0);
 }}
 * {{ box-sizing:border-box; }}
 body {{ margin:0; background:var(--bg); color:var(--ink);
@@ -764,17 +769,24 @@ body {{ margin:0; background:var(--bg); color:var(--ink);
   font-size:15px; line-height:1.5; }}
 main {{ max-width:760px; margin:0 auto; padding:28px 18px 40px; }}
 header.top {{ display:flex; justify-content:space-between; align-items:flex-start;
-  border-bottom:2px solid var(--line); padding-bottom:12px; }}
+  gap:12px; border-bottom:2px solid var(--line); padding-bottom:12px; }}
 h1 {{ margin:0; font-size:34px; letter-spacing:.12em; color:var(--head); font-weight:700; }}
 .sub {{ color:var(--accent2); letter-spacing:.08em; margin-top:2px; }}
-button#theme {{ background:none; border:1px solid var(--line); color:var(--ink);
-  font:inherit; font-size:12px; letter-spacing:.1em; padding:5px 10px; cursor:pointer; }}
-.status {{ margin:14px 0 4px; font-size:17px; letter-spacing:.14em; color:var(--good); }}
-.status.bad {{ color:var(--bad); }}
-section {{ border:1px solid var(--line); background:var(--panel);
-  padding:14px 16px 10px; margin-top:18px; }}
+button {{ background:var(--bg); color:var(--head); border:1px solid var(--accent2);
+  border-radius:0; font:inherit; cursor:pointer; }}
+button:hover {{ border-color:var(--accent); }}
+button#theme {{ background:var(--panel); border:1px solid var(--line); color:var(--head);
+  border-radius:999px; font-size:17px; line-height:1.2; padding:4px 12px; flex:none; }}
+button#theme:hover {{ border-color:var(--accent); }}
+section, .card {{ border:1px solid var(--line); background:var(--panel);
+  border-radius:0; padding:14px 16px; margin-top:18px; }}
 h2 {{ margin:0 0 10px; font-size:12px; letter-spacing:.22em; color:var(--head);
   border-bottom:1px solid var(--line); padding-bottom:6px; font-weight:700; }}
+.dim {{ color:var(--muted); font-size:13px; }}
+a {{ color:var(--accent); }}
+/* -- Surface extras: station page -- */
+.status {{ margin:14px 0 4px; font-size:17px; letter-spacing:.14em; color:var(--good); }}
+.status.bad {{ color:var(--bad); }}
 .bigtemp {{ font-size:56px; color:var(--head); line-height:1; }}
 .bigtemp small {{ font-size:20px; color:var(--ink); }}
 table {{ width:100%; border-collapse:collapse; }}
@@ -782,9 +794,6 @@ td {{ padding:4px 0; border-bottom:1px dotted var(--line); }}
 td.k {{ color:var(--ink); letter-spacing:.06em; }}
 td.v {{ text-align:right; color:var(--head); }}
 tr:last-child td {{ border-bottom:none; }}
-.dim {{ color:var(--base01); font-size:13px; }}
-html[data-theme="light"] .dim {{ color:var(--base0); }}
-a {{ color:var(--accent); }}
 svg.map {{ width:100%; height:auto; display:block; }}
 svg.map .frame {{ fill:none; stroke:var(--line); stroke-width:1.5; }}
 svg.map .sub {{ stroke:var(--line); stroke-width:.35; opacity:.45; }}
@@ -820,17 +829,16 @@ svg.map .ring {{ fill:none; stroke:var(--accent); stroke-width:1.2; stroke-dasha
 svg.map .ringlab {{ fill:var(--accent); font-size:11px; }}
 .chartbtns {{ display:none; gap:6px; margin:0 0 8px; }}
 .js .chartbtns {{ display:flex; }}
-.chartbtns button {{ background:none; border:1px solid var(--line); color:var(--ink);
-  font:inherit; font-size:11px; letter-spacing:.14em; padding:4px 10px; cursor:pointer; }}
+.chartbtns button {{ border-color:var(--line); color:var(--ink);
+  font-size:11px; letter-spacing:.14em; padding:4px 10px; }}
 .chartbtns button.on {{ color:var(--head); border-color:var(--head); }}
 .js .chartview {{ display:none; }}
 .js .chartview.on {{ display:block; }}
 svg.map .hwylab {{ fill:var(--accent); font-size:11px; }}
 svg.map .riverlab {{ fill:var(--accent2); font-size:11px; font-style:italic; }}
 svg.spark {{ width:100%; height:auto; display:block; }}
-footer {{ margin-top:22px; font-size:12.5px; color:var(--base01);
+footer {{ margin-top:22px; font-size:13px; color:var(--muted);
   border-top:1px solid var(--line); padding-top:10px; }}
-html[data-theme="light"] footer {{ color:var(--base0); }}
 </style>
 </head>
 <body>
@@ -840,7 +848,7 @@ html[data-theme="light"] footer {{ color:var(--base0); }}
     <h1>{call}</h1>
     <div class="sub">{place_upper} &middot; {grid}</div>
   </div>
-  <button id="theme" type="button" aria-label="Toggle light and dark">LIGHT</button>
+  <button id="theme" type="button" aria-label="Toggle light and dark theme" title="Toggle light / dark">☀️</button>
 </header>
 
 <p class="status{status_cls}" data-bind="status">{status}</p>
@@ -885,7 +893,7 @@ html[data-theme="light"] footer {{ color:var(--base0); }}
   voice announcement on {voice_freq}&nbsp;MHz. Station comment:
   &ldquo;{comment}&rdquo; Data feeds:
   <a href="latest.json">latest.json</a> &middot;
-  <a href="telemetry.json">telemetry.json</a></p>
+  <a href="telemetry.json">telemetry.json</a>. QSL via QRZ Logbook: <a href=\"https://www.qrz.com/db/KJ5GBY\">QRZ — KJ5GBY</a></p>
 </section>
 
 <footer>{call}{footer_extra} &middot; Solarized instrument panel, generated on the Pi</footer>
@@ -897,7 +905,7 @@ html[data-theme="light"] footer {{ color:var(--base0); }}
     var saved = localStorage.getItem('shellbeacon-theme');
     if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
   }} catch (e) {{}}
-  function label() {{ btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'LIGHT' : 'DARK'; }}
+  function label() {{ btn.textContent = root.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙'; }}
   label();
   btn.addEventListener('click', function () {{
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';

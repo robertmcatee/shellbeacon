@@ -61,41 +61,64 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KJ5GBY Station Control</title>
 <style>
-:root, html[data-theme="dark"]{
---bg:#002b36;--panel:#073642;--ink:#839496;--head:#eee8d5;--dim:#586e75;
---line:#586e75;--btn:#0a4a5c;--btnink:#eee8d5;--accent:#2aa198;--accent2:#268bd2;
---warn:#dc322f;--cardh:#b58900}
-html[data-theme="light"]{
---bg:#fdf6e3;--panel:#eee8d5;--ink:#657b83;--head:#073642;--dim:#839496;
---line:#93a1a1;--btn:#eee8d5;--btnink:#073642;--accent:#2aa198;--accent2:#268bd2;
---warn:#dc322f;--cardh:#b58900}
-body{background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,monospace;
-margin:0;padding:18px;font-size:16px}
-header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-h1{color:var(--head);font-size:20px;margin:0 0 4px}
-.sub{color:var(--dim);margin-bottom:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;
-padding:14px;margin-bottom:14px}
-.card h2{color:var(--cardh);font-size:13px;letter-spacing:.12em;margin:0 0 10px}
+/* Design layer — estate Workshop kit. The tokens and base elements
+   in this block are stamped from
+   https://robertmcatee.net/assets/estate/solarized.css (2027-01-01):
+   edit the kit and re-stamp; do not edit them here. The core stays
+   byte-identical (after template brace escaping) in
+   shellbeacon-page.py and shellbeacon-control.py; the rules after the
+   surface-extras marker belong to this page alone. */
+:root, html[data-theme="dark"] {
+  --base03:#002b36; --base02:#073642; --base01:#586e75; --base00:#657b83;
+  --base0:#839496; --base1:#93a1a1; --base2:#eee8d5; --base3:#fdf6e3;
+  --accent:#268bd2; --accent2:#2aa198; --yellow:#b58900;
+  --hot:#cb4b16; --good:#859900; --bad:#dc322f;
+  --bg:var(--base03); --panel:var(--base02); --ink:var(--base0);
+  --head:var(--base1); --line:var(--base01); --muted:var(--base01);
+}
+html[data-theme="light"] {
+  --bg:var(--base3); --panel:var(--base2); --ink:var(--base00);
+  --head:var(--base01); --line:var(--base1); --muted:var(--base0);
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink);
+  font-family:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  font-size:15px; line-height:1.5; }
+main { max-width:760px; margin:0 auto; padding:28px 18px 40px; }
+header.top { display:flex; justify-content:space-between; align-items:flex-start;
+  gap:12px; border-bottom:2px solid var(--line); padding-bottom:12px; }
+h1 { margin:0; font-size:34px; letter-spacing:.12em; color:var(--head); font-weight:700; }
+.sub { color:var(--accent2); letter-spacing:.08em; margin-top:2px; }
+button { background:var(--bg); color:var(--head); border:1px solid var(--accent2);
+  border-radius:0; font:inherit; cursor:pointer; }
+button:hover { border-color:var(--accent); }
+button#theme { background:var(--panel); border:1px solid var(--line); color:var(--head);
+  border-radius:999px; font-size:17px; line-height:1.2; padding:4px 12px; flex:none; }
+button#theme:hover { border-color:var(--accent); }
+section, .card { border:1px solid var(--line); background:var(--panel);
+  border-radius:0; padding:14px 16px; margin-top:18px; }
+h2 { margin:0 0 10px; font-size:12px; letter-spacing:.22em; color:var(--head);
+  border-bottom:1px solid var(--line); padding-bottom:6px; font-weight:700; }
+.dim { color:var(--muted); font-size:13px; }
+a { color:var(--accent); }
+/* -- Surface extras: control page -- */
 .state{color:var(--head)}
 form{margin:0}
 .row{display:flex;flex-wrap:wrap;gap:8px}
-button{background:var(--btn);color:var(--btnink);border:1px solid var(--accent);
-border-radius:6px;padding:12px 16px;font:inherit;font-size:15px;cursor:pointer}
-button.warn{border-color:var(--warn)}
-button:active{background:var(--accent);color:var(--bg)}
-button#theme{background:none;border:1px solid var(--line);color:var(--ink);
-border-radius:0;padding:5px 10px;font-size:12px;letter-spacing:.1em;flex:none}
+.card button{padding:11px 15px;font-size:15px}
+button.warn{border-color:var(--bad)}
+button:active{background:var(--accent2);color:var(--bg)}
 input[type=time]{background:var(--bg);color:var(--head);border:1px solid var(--line);
-border-radius:6px;padding:10px;font:inherit}
-.msg{border-color:var(--accent);color:var(--head)}
-a{color:var(--accent2)}
-</style></head><body>
+border-radius:0;padding:10px;font:inherit}
+.msg{border-color:var(--accent2);color:var(--head)}
+.foot{margin-top:22px;border-top:1px solid var(--line);padding-top:10px}
+</style></head><body><main>
 <header class="top"><div>
-<h1>KJ5GBY &mdash; Station Control</h1>
-<div class="sub">San Antonio, Texas &middot; 146.430 voice &middot; APRS 144.390</div>
+<h1>KJ5GBY</h1>
+<div class="sub">STATION CONTROL &middot; SAN ANTONIO, TEXAS</div>
+<div class="dim">146.430 voice &middot; APRS 144.390</div>
 </div>
-<button id="theme" type="button" aria-label="Toggle light and dark">LIGHT</button>
+<button id="theme" type="button" aria-label="Toggle light and dark theme" title="Toggle light / dark">☀️</button>
 </header>
 {msg}
 <div class="card"><h2>STATE</h2><div class="state">{state}</div></div>
@@ -120,7 +143,7 @@ a{color:var(--accent2)}
 <form method="post" action="action"><input type="hidden" name="action" value="rf_on"><button>RF ON</button></form>
 <form method="post" action="action"><input type="hidden" name="action" value="rf_off"><button class="warn">RF OFF</button></form>
 </div></div>
-<div class="sub">Every action is logged. Holds expire on their own.
+<div class="dim foot">Every action is logged. Holds expire on their own.
 <a href="/kj5gby/">Station page</a></div>
 <script>
 (function () {
@@ -129,7 +152,7 @@ a{color:var(--accent2)}
     var saved = localStorage.getItem('shellbeacon-theme');
     if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
   } catch (e) {}
-  function label() { btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'LIGHT' : 'DARK'; }
+  function label() { btn.textContent = root.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙'; }
   label();
   btn.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -139,7 +162,7 @@ a{color:var(--accent2)}
   });
 })();
 </script>
-</body></html>"""
+</main></body></html>"""
 
 
 def state_html():

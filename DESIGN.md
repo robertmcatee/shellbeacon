@@ -9,10 +9,11 @@ This file describes the design as it stands in the code read on
 
 ## The shared design block (station page + control page)
 
-The two generated pages carry one block, headed in the code: *"ShellBeacon
-shared design system. Keep this block byte-identical (after template brace
-escaping) in shellbeacon-page.py and shellbeacon-control.py: Solarized,
-one type scale, one panel style."* Its tokens:
+The two generated pages carry one block, headed in the code by the
+Workshop kit stamp (see "The Workshop kit" below): the core is kept
+byte-identical (after template brace escaping) in
+shellbeacon-page.py and shellbeacon-control.py — Solarized, one type
+scale, one panel style. Its tokens:
 
 Dark (default, `:root, html[data-theme="dark"]`):
 
@@ -61,19 +62,20 @@ block, never inside it.
 
 ## The public page (docs/index.html)
 
-Dark only; no `data-theme`, no toggle, no light variant. It carries a
-subset of the same Solarized values under different names:
-`--base03:#002b36; --base02:#073642; --base01:#586e75; --base0:#839496;
---base1:#93a1a1; --blue:#268bd2; --green:#859900; --yellow:#b58900;
---cyan:#2aa198` — i.e. `--blue` = the station block's `--accent`,
-`--cyan` = `--accent2`, `--green` = `--good`. Type stack
-`ui-monospace,SFMono-Regular,Menlo,Consolas,monospace`, 15px / 1.55;
-`main{max-width:44rem}`; h1 1.7rem `--base1`; h2 1.05rem `--cyan`,
-uppercase, letter-spacing .12em; `.panel` is `--base02` ground, 1px
-`--base01` border, radius 4px (the generated pages use radius 0);
-`pre`/`code` on `--base02`. Its footer is its own small footer
-(Source on GitHub · More projects · robertmcatee.net), not the grouped
-footer.
+Dark only; no `data-theme`, no toggle, no light variant. Since
+2027-01-01 its design layer is the Workshop kit: it links
+`https://robertmcatee.net/assets/estate/solarized.css` and declares no
+tokens or font families of its own. What remains in its local
+`<style>` is page-specific overrides only: body line-height 1.55;
+`main{max-width:44rem;padding:2.2rem 1.1rem 3rem}`; h1 1.7rem,
+letter-spacing .02em; h2 1.05rem `--accent2`, uppercase,
+letter-spacing .12em, no rule under; `.call` in `--yellow`,
+letter-spacing .25em, uppercase; `.lede` `--head`; `code`/`pre` on
+`--panel`; `.panel` `--panel` ground, 1px `--line` border, radius 4px
+(the generated pages use radius 0); `.ok` in `--good`; the footer
+keeps its own size and spacing over the kit's footer rule. Its footer
+is its own small footer (Source on GitHub · More projects ·
+robertmcatee.net), not the grouped footer.
 
 ## Estate kit status
 
@@ -89,23 +91,36 @@ footer.
   correct by rule; cenzontle.us carries no ribbon. Grep of the live
   station page for `estate` returns nothing.
 
-## Contradictions on record
+## The Workshop kit (2027-01-01)
 
-- The versions of `web/shellbeacon-page.py` and `shellbeacon-control.py`
-  at this repo's HEAD on 2027-01-01 do **not** yet contain the shared
-  block above: both still use a text toggle (`LIGHT` / `DARK`), and the
-  control page's tokens and layout diverge from the station page's
-  (control dark `--head:#eee8d5` against the page's `#93a1a1`; body
-  16px with 18px page padding against 15px in a 760px `main`; cards at
-  radius 8px against radius 0). The unified block specced above is the
-  version installed live on the station (verified in the live
-  cenzontle.us/kj5gby/ HTML on 2027-01-01) and staged in the theme-toggle
-  work; it has not landed in this repo's HEAD.
-- The local clone of this repo is older than HEAD: it contains no
-  `docs/`, `web/`, or `shellbeacon-control.py` at all.
+Robert ruled on 2027-01-01 that the Workshop font is the station's
+monospace stack everywhere, prose included, and the register's design
+layer now has one source: `solarized.css` in the estate kit
+(`assets/estate/` in the main repo, served at
+`https://robertmcatee.net/assets/estate/solarized.css`). It carries
+the token set and base elements above. The public page links it (see
+above). The two generators embed a stamped copy of the core — the
+block in each file is headed by the stamp naming the kit and its
+date, and the core stays byte-identical between them; rules after
+the surface-extras marker belong to each page alone. Edit the kit
+and re-stamp; do not edit the core in the generators.
+
+## Resolved 2027-01-01
+
+- The versions of `web/shellbeacon-page.py` and
+  `shellbeacon-control.py` at this repo's HEAD before 2027-01-01 did
+  not contain the shared block: both still used a text toggle
+  (`LIGHT` / `DARK`), and the control page's tokens and layout
+  diverged from the station page's. The unified block was the version
+  installed live on the station. The repo now carries that same
+  unified version — the two generators here are the Pi's installed
+  files, plus the kit stamp — so repo, staging, and station agree.
+- The workspace's loose local copy of this repo is older than HEAD
+  (no `docs/`, `web/`, or `shellbeacon-control.py`); it is not a
+  source of truth.
 - An older station generator kept in the workspace
   (`frambuesa-kj5gby-page/kj5gby-generate.py`) uses a different saved
-  key, `kj5gby-theme`, and the text toggle. The shared key of record is
-  `shellbeacon-theme`.
+  key, `kj5gby-theme`, and the text toggle. It is superseded; the
+  shared key of record is `shellbeacon-theme`.
 
 Design changes are made in this file first, then in code.
